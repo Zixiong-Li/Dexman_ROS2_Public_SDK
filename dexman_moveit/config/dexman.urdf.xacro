@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="dexman">
+    <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+
+    <!-- Import dexman urdf file -->
+    <xacro:include filename="$(find dexman_description)/robots/dexman/dexman.urdf.xacro" />
+
+    <!-- Import control_xacro -->
+    <xacro:include filename="dexman.ros2_control.xacro" />
+
+
+    <xacro:dexman_ros2_control name="FakeSystem" initial_positions_file="$(arg initial_positions_file)"/>
+
+</robot>

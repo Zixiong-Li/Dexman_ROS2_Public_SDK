@@ -1,0 +1,6 @@
+# Change the contact-force magnitude while already in force mode (updateForce).
+# Unit N. Must be > 0. Does not change force direction.
+float64 force_value
+---
+bool success
+string message

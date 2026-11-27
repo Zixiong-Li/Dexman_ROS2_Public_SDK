@@ -1,0 +1,5 @@
+---
+bool success
+string message
+uint8 arm_type
+string arm_name

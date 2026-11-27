@@ -1,0 +1,6 @@
+# Wait until the current robot motion finishes, then issue stop() like the
+# Diana SDK wait_move() helper.  timeout <= 0 means no timeout.
+float64 timeout
+---
+bool success
+string message

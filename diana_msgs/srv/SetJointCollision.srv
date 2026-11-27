@@ -1,0 +1,5 @@
+# Joint-space collision torque thresholds, size 7, unit Nm.
+float64[] thresholds
+---
+bool success
+string message

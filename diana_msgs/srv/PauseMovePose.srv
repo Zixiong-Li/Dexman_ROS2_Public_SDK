@@ -1,0 +1,11 @@
+# TCP pose target used while the controller task is paused.
+# pose = [x, y, z, rx, ry, rz] (meters + axis-angle).
+# wait defaults to false.
+float64[6] pose
+float64 velocity
+float64 acceleration
+bool wait
+float64 timeout
+---
+bool success
+string message

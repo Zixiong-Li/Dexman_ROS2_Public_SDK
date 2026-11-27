@@ -1,0 +1,7 @@
+# arm_name is preferred: unknown | left | right.
+# Otherwise arm_type: 0 unknown, 1 left, 2 right.
+uint8 arm_type
+string arm_name
+---
+bool success
+string message

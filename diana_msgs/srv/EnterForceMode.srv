@@ -1,0 +1,20 @@
+# Enter unidirectional force-control mode (enterForceMode).
+# frame_type: 0 base, 1 tool. Custom (2) is not supported by the SDK.
+# Prefer frame_type_name when non-empty: "base" | "tool".
+int32 FRAME_BASE = 0
+int32 FRAME_TOOL = 1
+int32 frame_type
+string frame_type_name
+# Row-major 4x4. Empty uses identity. Custom frames are not supported.
+float64[] frame_matrix
+# Force direction in the selected frame, length 3. Example: [0, 0, -1].
+float64[3] force_direction
+# Contact force magnitude, N.
+float64 force_value
+# Max approach speed, m/s. Manual range about 0.01–0.5.
+float64 max_approach_velocity
+# Max allowed TCP offset, m. Manual range about 0.01–1.
+float64 max_allow_tcp_offset
+---
+bool success
+string message

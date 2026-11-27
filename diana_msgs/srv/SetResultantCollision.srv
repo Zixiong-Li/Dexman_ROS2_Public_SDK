@@ -1,0 +1,5 @@
+# TCP resultant-force collision threshold.
+float64 force
+---
+bool success
+string message

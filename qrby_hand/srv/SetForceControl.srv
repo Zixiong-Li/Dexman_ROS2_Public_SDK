@@ -1,0 +1,11 @@
+# Force-control parameters (serial command 0x40). Empty arrays use defaults.
+# Each array, if non-empty, must have length 6:
+#   thumb_rotate, thumb_bend, index, middle, ring, pinky
+uint8[] enable
+uint8[] speed
+uint8[] start_angle
+uint8[] max_angle
+uint16[] threshold
+---
+bool success
+string message

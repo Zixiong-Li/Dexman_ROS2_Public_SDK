@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="dexh13_control_joint" params="side finger number initial_positions">
+    <xacro:property name="joint_name" value="${side + '_' + finger + '_joint' + str(number)}"/>
+    <joint name="${joint_name}">
+      <xacro:if value="${finger == 'thumb' or number != 4}">
+        <command_interface name="position"/>
+      </xacro:if>
+      <state_interface name="position">
+        <param name="initial_value">${initial_positions.get(joint_name, 0.0)}</param>
+      </state_interface>
+    </joint>
+  </xacro:macro>
+  <xacro:macro name="dexh13_control_finger" params="side finger initial_positions">
+    <xacro:dexh13_control_joint side="${side}" finger="${finger}" number="1" initial_positions="${initial_positions}"/>
+    <xacro:dexh13_control_joint side="${side}" finger="${finger}" number="2" initial_positions="${initial_positions}"/>
+    <xacro:dexh13_control_joint side="${side}" finger="${finger}" number="3" initial_positions="${initial_positions}"/>
+    <xacro:dexh13_control_joint side="${side}" finger="${finger}" number="4" initial_positions="${initial_positions}"/>
+  </xacro:macro>
+  <xacro:macro name="dexh13_control" params="side backend initial_positions">
+    <ros2_control name="${side}_dexh13_system" type="system">
+      <hardware>
+        <xacro:if value="${backend == 'real'}">
+          <plugin>dexh13_hardware/Dexh13System</plugin>
+        </xacro:if>
+        <xacro:if value="${backend == 'gazebo'}">
+          <plugin>dexman_gazebo/DexmanSimSystem</plugin>
+        </xacro:if>
+        <param name="kind">hand</param>
+        <param name="driver_node">/dexh13_${side}</param>
+        <param name="state_timeout">0.5</param>
+        <param name="command_timeout">0.2</param>
+        <param name="command_rate">30</param>
+      </hardware>
+      <xacro:dexh13_control_finger side="${side}" finger="index" initial_positions="${initial_positions}"/>
+      <xacro:dexh13_control_finger side="${side}" finger="middle" initial_positions="${initial_positions}"/>
+      <xacro:dexh13_control_finger side="${side}" finger="ring" initial_positions="${initial_positions}"/>
+      <xacro:dexh13_control_finger side="${side}" finger="thumb" initial_positions="${initial_positions}"/>
+    </ros2_control>
+  </xacro:macro>
+</robot>

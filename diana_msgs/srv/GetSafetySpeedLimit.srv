@@ -1,0 +1,5 @@
+---
+bool success
+string message
+float64[7] joint_safety_speed
+float64[6] tcp_safety_speed

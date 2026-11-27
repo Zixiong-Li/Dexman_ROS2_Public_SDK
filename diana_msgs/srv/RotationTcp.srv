@@ -1,0 +1,17 @@
+# Jog TCP rotation around the tool origin until stop() is called.
+# direction uses the same tcp_direction_e values as MoveTcp.
+int8 DIR_X_UP = 0
+int8 DIR_X_DOWN = 1
+int8 DIR_Y_UP = 2
+int8 DIR_Y_DOWN = 3
+int8 DIR_Z_UP = 4
+int8 DIR_Z_DOWN = 5
+int8 direction
+string direction_name
+float64 velocity
+float64 acceleration
+bool wait
+float64 timeout
+---
+bool success
+string message

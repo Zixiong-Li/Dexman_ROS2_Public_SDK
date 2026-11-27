@@ -1,0 +1,6 @@
+# Seven values from getTcp_with_Quaternions, in SDK order.
+# The V3.4 manual does not name the quaternion component order.
+---
+bool success
+string message
+float64[7] pose

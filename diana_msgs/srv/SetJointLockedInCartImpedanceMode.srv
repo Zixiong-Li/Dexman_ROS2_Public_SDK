@@ -1,0 +1,6 @@
+# Lock a joint in cartesian-impedance / force mode. Current SDK only supports joint 3 (index 2).
+bool locked
+int32 joint_index
+---
+bool success
+string message

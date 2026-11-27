@@ -1,0 +1,9 @@
+# Joint impedance. stiffness length 7.
+# SDK 3.4 damping is per joint. damping_ratios length 7 overrides damping_ratio.
+# Empty damping_ratios copies damping_ratio onto every joint.
+float64[] stiffness
+float64 damping_ratio
+float64[] damping_ratios
+---
+bool success
+string message

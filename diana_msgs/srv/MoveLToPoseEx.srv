@@ -1,0 +1,20 @@
+# moveLToPose_ex. pose = [x, y, z, rx, ry, rz] (meters + axis-angle).
+# constrain_type_name is preferred: none | locked_j3 | locked_j7.
+# Otherwise constrain_type is 0, 3, or 7.
+# constrain_value is the locked joint angle in rad when a joint is locked.
+# avoid_singular unset is false.
+float64[6] pose
+float64 velocity
+float64 acceleration
+int32 zv_shaper_order
+float64 zv_shaper_frequency
+float64 zv_shaper_damping_ratio
+string constrain_type_name
+int32 constrain_type
+float64 constrain_value
+bool avoid_singular
+bool wait
+float64 timeout
+---
+bool success
+string message

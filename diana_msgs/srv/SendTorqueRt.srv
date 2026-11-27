@@ -1,0 +1,9 @@
+# Send additional joint torques (sendTorque_rt).
+# τ_motor = controller (including gravity) + torque.
+# Call enable_torque_receiver first. Not an absolute-torque command.
+# torque: 7 joints, Nm. duration: hold time in seconds, must be > 0.
+float64[] torque
+float64 duration
+---
+bool success
+string message

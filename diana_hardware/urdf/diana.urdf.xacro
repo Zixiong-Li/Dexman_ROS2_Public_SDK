@@ -1,0 +1,10 @@
+<?xml version="1.0" ?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="diana">
+  <xacro:arg name="side" default="left"/>
+  <xacro:arg name="hardware_backend" default="real"/>
+  <xacro:include filename="$(find diana_description)/robots/diana7/diana7_arm.urdf.xacro"/>
+  <xacro:include filename="$(find diana_hardware)/urdf/diana.ros2_control.xacro"/>
+  <xacro:include filename="$(find diana_description)/robots/diana7/diana7.gazebo.xacro"/>
+  <xacro:diana7 prefix="$(arg side)_"/>
+  <xacro:diana_control side="$(arg side)" backend="$(arg hardware_backend)" initial_positions="${dict()}"/>
+</robot>

@@ -1,0 +1,14 @@
+# PC-side Cartesian impedance gains in the end-effector frame.
+# stiffness: [kx, ky, kz, k_roll, k_pitch, k_yaw] in N/m and N·m/rad.
+# damping: [dx, dy, dz, d_roll, d_pitch, d_yaw] in N·s/m and N·m·s/rad.
+# target_pose: base frame [x, y, z, rx, ry, rz], meters + axis-angle.
+# set_target uses target_pose. hold_current recaptures the current forward-kinematics pose.
+# Both false updates stiffness and damping only. Both true is rejected.
+float64[6] stiffness
+float64[6] damping
+float64[6] target_pose
+bool set_target
+bool hold_current
+---
+bool success
+string message

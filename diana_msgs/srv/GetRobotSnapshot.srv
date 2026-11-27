@@ -1,0 +1,9 @@
+# Latest SDK onState sample (not /joint_states).
+---
+bool success
+string message
+float64[7] position
+float64[7] velocity
+float64[7] effort
+float64[6] tcp_pose
+int64 stamp_ns

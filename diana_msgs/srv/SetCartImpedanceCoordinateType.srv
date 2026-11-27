@@ -1,0 +1,6 @@
+int32 TYPE_BASE = 0
+int32 TYPE_TOOL = 1
+int32 coordinate_type
+---
+bool success
+string message

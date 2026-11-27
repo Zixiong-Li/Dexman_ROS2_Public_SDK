@@ -1,0 +1,1 @@
+<library path="diana_hardware"><class name="diana_hardware/DianaSystem" type="diana_hardware::DianaSystem" base_class_type="hardware_interface::SystemInterface"><description>ROS forwarding Diana hardware.</description></class></library>

@@ -1,0 +1,6 @@
+# Cartesian collision wrench thresholds in the base frame.
+# [Fx, Fy, Fz, Tx, Ty, Tz], N and N·m.
+float64[6] thresholds
+---
+bool success
+string message

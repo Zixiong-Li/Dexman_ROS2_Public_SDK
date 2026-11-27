@@ -1,0 +1,14 @@
+# AprilTag 36h11, ID 0. marker_size_m is the outer edge of the black square
+# in meters. That is the length apriltag_ros uses, measured where the black
+# border meets the white quiet zone.
+family: 36h11
+marker_id: 0
+marker_size_m: 0.20
+camera_info_topic: /camera/camera_top/color/camera_info
+image_topic: /camera/camera_top/color/image_raw
+# image_raw still contains lens distortion. Keep this false so the calibration
+# launch rectifies the image before apriltag_ros. The detector ignores
+# CameraInfo.D and reads intrinsics from P, so it must not subscribe to image_raw.
+image_is_rectified: false
+tracking_base_frame: camera_top_link
+tracking_marker_frame: apriltag_marker_top

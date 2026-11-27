@@ -1,0 +1,5 @@
+# Delete or switch a named TCP. tool_name is UTF-8, 1..255 bytes.
+string tool_name
+---
+bool success
+string message

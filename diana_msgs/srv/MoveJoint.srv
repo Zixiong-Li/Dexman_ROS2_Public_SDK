@@ -1,0 +1,15 @@
+# Jog a single joint until stop() is called.
+# direction: 0 up (positive), 1 down (negative)
+# joint_index is 0-based.
+int8 DIR_UP = 0
+int8 DIR_DOWN = 1
+int8 direction
+string direction_name
+int32 joint_index
+float64 velocity
+float64 acceleration
+bool wait
+float64 timeout
+---
+bool success
+string message

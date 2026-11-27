@@ -1,0 +1,12 @@
+# Joint-space planned motion whose endpoint is a TCP pose (moveJToPose).
+float64[6] pose
+float64 velocity
+float64 acceleration
+int32 zv_shaper_order
+float64 zv_shaper_frequency
+float64 zv_shaper_damping_ratio
+bool wait
+float64 timeout
+---
+bool success
+string message

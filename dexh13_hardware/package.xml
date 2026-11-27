@@ -1,0 +1,19 @@
+<?xml version="1.0" ?>
+<package format="3">
+  <name>dexh13_hardware</name>
+  <version>0.1.0</version>
+  <description>DexH13 ROS forwarding control hardware.</description>
+  <maintainer email="kiramint@outlook.com">kiramint</maintainer>
+  <license>BSD-3-Clause</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>diana_hardware</depend>
+  <depend>dexh13_hand</depend>
+  <depend>pluginlib</depend>
+  <depend>std_srvs</depend>
+  <exec_depend>dexman_description</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <test_depend>ament_cmake_gtest</test_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

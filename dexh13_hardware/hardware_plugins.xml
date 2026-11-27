@@ -1,0 +1,1 @@
+<library path="dexh13_hardware"><class name="dexh13_hardware/Dexh13System" type="dexh13_hardware::Dexh13System" base_class_type="hardware_interface::SystemInterface"><description>13 active joints and 16 measured joints.</description></class></library>

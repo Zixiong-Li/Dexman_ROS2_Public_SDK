@@ -1,0 +1,7 @@
+---
+bool success
+string message
+float64[] stiffness
+# First joint, kept for older callers. damping_ratios is the full per-joint vector.
+float64 damping_ratio
+float64[] damping_ratios

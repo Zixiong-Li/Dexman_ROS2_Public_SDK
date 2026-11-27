@@ -1,0 +1,10 @@
+<?xml version="1.0" ?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="dexh13">
+  <xacro:arg name="side" default="left"/>
+  <xacro:arg name="hardware_backend" default="real"/>
+  <xacro:include filename="$(find dexman_description)/robots/dh13/dh13.urdf.xacro"/>
+  <xacro:include filename="$(find dexh13_hardware)/urdf/dexh13.ros2_control.xacro"/>
+  <link name="$(arg side)_flange_link"/>
+  <xacro:dh13 side="$(arg side)"/>
+  <xacro:dexh13_control side="$(arg side)" backend="$(arg hardware_backend)" initial_positions="${dict()}"/>
+</robot>

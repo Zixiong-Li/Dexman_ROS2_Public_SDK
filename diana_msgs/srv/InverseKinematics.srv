@@ -1,0 +1,8 @@
+# TCP pose [x,y,z,rx,ry,rz] (m + axis-angle) -> joint angles (rad).
+float64[6] pose
+float64[6] active_tcp
+bool has_active_tcp
+---
+bool success
+string message
+float64[] joints

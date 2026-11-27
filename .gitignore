@@ -1,0 +1,8 @@
+build
+install
+log
+.vscode
+DianaApiLog.txt
+.pyc
+__pycache__
+recordings

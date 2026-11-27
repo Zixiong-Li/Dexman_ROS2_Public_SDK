@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="diana_control_joint" params="prefix number initial_positions">
+    <joint name="${prefix}joint${number}">
+      <command_interface name="position"/>
+      <command_interface name="effort"/>
+      <state_interface name="position">
+        <param name="initial_value">${initial_positions.get(prefix + 'joint' + str(number), 0.0)}</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+  </xacro:macro>
+  <xacro:macro name="diana_control" params="side backend initial_positions">
+    <ros2_control name="${side}_diana_system" type="system">
+      <hardware>
+        <xacro:if value="${backend == 'real'}">
+          <plugin>diana_hardware/DianaSystem</plugin>
+        </xacro:if>
+        <xacro:if value="${backend == 'gazebo'}">
+          <plugin>dexman_gazebo/DexmanSimSystem</plugin>
+        </xacro:if>
+        <param name="kind">arm</param>
+        <param name="driver_node">/diana7_${side}</param>
+        <param name="state_timeout">0.1</param>
+        <param name="command_timeout">0.2</param>
+        <param name="command_rate">100</param>
+      </hardware>
+      <xacro:diana_control_joint prefix="${side}_" number="1" initial_positions="${initial_positions}"/>
+      <xacro:diana_control_joint prefix="${side}_" number="2" initial_positions="${initial_positions}"/>
+      <xacro:diana_control_joint prefix="${side}_" number="3" initial_positions="${initial_positions}"/>
+      <xacro:diana_control_joint prefix="${side}_" number="4" initial_positions="${initial_positions}"/>
+      <xacro:diana_control_joint prefix="${side}_" number="5" initial_positions="${initial_positions}"/>
+      <xacro:diana_control_joint prefix="${side}_" number="6" initial_positions="${initial_positions}"/>
+      <xacro:diana_control_joint prefix="${side}_" number="7" initial_positions="${initial_positions}"/>
+    </ros2_control>
+  </xacro:macro>
+</robot>

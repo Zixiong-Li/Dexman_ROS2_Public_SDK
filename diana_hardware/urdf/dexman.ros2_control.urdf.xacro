@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="dexman">
+  <xacro:arg name="hardware_backend" default="real"/>
+  <xacro:arg name="simulation_z_offset" default="0.77"/>
+  <xacro:arg name="controllers_file" default=""/>
+  <xacro:arg name="initial_positions_file" default=""/>
+  <xacro:property name="backend" value="$(arg hardware_backend)"/>
+  <xacro:unless value="${backend in ['real', 'gazebo']}">
+    <xacro:property name="invalid_backend" value="${unsupported_hardware_backend}" lazy_eval="false"/>
+  </xacro:unless>
+  <xacro:arg name="simulation" default="${backend == 'gazebo'}"/>
+  <xacro:include filename="$(find dexman_description)/robots/dexman/dexman.urdf.xacro"/>
+  <xacro:include filename="$(find diana_hardware)/urdf/diana.ros2_control.xacro"/>
+  <xacro:include filename="$(find dexh13_hardware)/urdf/dexh13.ros2_control.xacro"/>
+  <xacro:property name="initial_file" value="$(arg initial_positions_file)"/>
+  <xacro:property name="initial_positions" value="${xacro.load_yaml(initial_file)['initial_positions'] if initial_file else dict()}"/>
+  <xacro:unless value="${left_hand_type in ['dh13', 'none'] and right_hand_type in ['dh13', 'none']}">
+    <xacro:property name="invalid_hand" value="${ros2_control_supports_dh13_or_none}" lazy_eval="false"/>
+  </xacro:unless>
+  <xacro:diana_control side="left" backend="${backend}" initial_positions="${initial_positions}"/>
+  <xacro:diana_control side="right" backend="${backend}" initial_positions="${initial_positions}"/>
+  <xacro:if value="${left_hand_type == 'dh13'}">
+    <xacro:dexh13_control side="left" backend="${backend}" initial_positions="${initial_positions}"/>
+  </xacro:if>
+  <xacro:if value="${right_hand_type == 'dh13'}">
+    <xacro:dexh13_control side="right" backend="${backend}" initial_positions="${initial_positions}"/>
+  </xacro:if>
+  <link name="world"/>
+  <joint name="world_to_base" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 ${float('$(arg simulation_z_offset)') if backend == 'gazebo' else 0.0}" rpy="0 0 0"/>
+  </joint>
+  <xacro:if value="${backend == 'gazebo'}">
+    <gazebo>
+      <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+        <parameters>$(arg controllers_file)</parameters>
+      </plugin>
+    </gazebo>
+  </xacro:if>
+</robot>

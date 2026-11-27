@@ -1,0 +1,9 @@
+# Cartesian impedance. stiffness length 6.
+# SDK 3.4 damping is per axis. damping_ratios length 6 overrides damping_ratio.
+# Empty damping_ratios copies damping_ratio onto every axis.
+float64[6] stiffness
+float64 damping_ratio
+float64[] damping_ratios
+---
+bool success
+string message

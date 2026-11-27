@@ -1,0 +1,4 @@
+<library path="diana_hardware">
+<class name="diana_hardware/PoseController" type="diana_hardware::PoseController" base_class_type="controller_interface::ControllerInterface"><description>Bounded Cartesian pose servo using joint position commands.</description></class>
+<class name="diana_hardware/AdditionalTorqueController" type="diana_hardware::AdditionalTorqueController" base_class_type="controller_interface::ControllerInterface"><description>Additional joint torque commands with a watchdog.</description></class>
+</library>

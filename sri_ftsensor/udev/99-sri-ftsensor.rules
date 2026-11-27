@@ -1,0 +1,6 @@
+# SRI M4313M1A six-axis F/T (FTDI USB-UART). Bind by adapter serial number.
+# Copy to /etc/udev/rules.d/ and run: sudo udevadm control --reload-rules && sudo udevadm trigger
+#
+# Serial numbers below are from the Dexman dual-arm machine; replace if yours differ.
+KERNEL=="ttyUSB*", SUBSYSTEMS=="usb", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", ATTRS{serial}=="B003RIIL", MODE="0666", GROUP="dialout", SYMLINK+="left_sri"
+KERNEL=="ttyUSB*", SUBSYSTEMS=="usb", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", ATTRS{serial}=="B001X4YP", MODE="0666", GROUP="dialout", SYMLINK+="right_sri"

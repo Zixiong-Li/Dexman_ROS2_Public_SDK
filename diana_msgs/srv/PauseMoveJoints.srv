@@ -1,0 +1,10 @@
+# Joint-space target used while the controller task is paused.
+# wait defaults to false; the command returns when the controller accepts it.
+float64[] joints
+float64 velocity
+float64 acceleration
+bool wait
+float64 timeout
+---
+bool success
+string message

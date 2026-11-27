@@ -1,0 +1,1 @@
+<library path="dexman_sim_system"><class name="dexman_gazebo/DexmanSimSystem" type="dexman_gazebo::DexmanSimSystem" base_class_type="gz_ros2_control::GazeboSimSystemInterface"><description>Position control and additional torque plus model gravity, with passive finger coupling.</description></class></library>

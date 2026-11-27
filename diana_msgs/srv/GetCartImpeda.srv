@@ -1,0 +1,7 @@
+---
+bool success
+string message
+float64[6] stiffness
+# First axis, kept for older callers. damping_ratios is the full per-axis vector.
+float64 damping_ratio
+float64[] damping_ratios

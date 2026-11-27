@@ -1,0 +1,32 @@
+# Experiment labels are persisted in metadata.yaml.
+uint8 EXPERIMENT_ARM_TRAIN=0
+uint8 EXPERIMENT_ARM_VALIDATE=1
+uint8 EXPERIMENT_PAYLOAD_EMPTY=2
+uint8 EXPERIMENT_PAYLOAD_LOADED=3
+uint8 EXPERIMENT_PAYLOAD_SINGLE=4
+
+string run_id
+uint8 experiment_type
+trajectory_msgs/JointTrajectory trajectory
+float64 pre_roll
+float64 post_roll
+int32 push_period_ms
+float64 start_velocity
+float64 start_acceleration
+float64 max_tracking_error
+---
+bool success
+string message
+string session_path
+int64 sample_count
+int64 dropped_samples
+float64 achieved_rate_hz
+float64 mean_interval_ms
+float64 p99_interval_ms
+float64 max_interval_ms
+float64[7] max_tracking_error
+---
+float32 progress
+string phase
+int64 sample_count
+float64 achieved_rate_hz

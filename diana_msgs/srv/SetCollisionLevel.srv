@@ -1,0 +1,9 @@
+# Collision detection type. Values may be OR-combined except NONE.
+int32 LEVEL_NONE = 0
+int32 LEVEL_JOINT = 1
+int32 LEVEL_CART = 2
+int32 LEVEL_TCP_RESULTANT = 4
+int32 level
+---
+bool success
+string message

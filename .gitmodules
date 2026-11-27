@@ -1,0 +1,10 @@
+[submodule "easy_handeye2"]
+	path = easy_handeye2
+	url = https://github.com/kiramint/easy_handeye2
+	branch = dexman
+[submodule "realsense-ros"]
+	path = realsense-ros
+	url = https://github.com/realsenseai/realsense-ros.git
+[submodule "dexh13_hand_ros2"]
+	path = dexh13_hand_ros2
+	url = https://github.com/kiramint/dexh13_hand_ros2

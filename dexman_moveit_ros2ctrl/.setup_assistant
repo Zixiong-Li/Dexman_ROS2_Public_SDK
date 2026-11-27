@@ -1,0 +1,10 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: diana_hardware
+    relative_path: urdf/dexman.ros2_control.urdf.xacro
+  srdf:
+    relative_path: config/dexman.srdf
+  package_settings:
+    author_name: kiramint
+    author_email: kiramint@outlook.com
+    generated_timestamp: 1794457597

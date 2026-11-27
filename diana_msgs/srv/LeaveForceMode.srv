@@ -1,0 +1,12 @@
+# Leave force-control mode and switch to the given control mode (leaveForceMode).
+# Prefer exit_mode_name when non-empty:
+#   "position" | "joint_impedance" | "cart_impedance"
+# Otherwise exit_mode: 0/1/2, same as set_control_mode.
+int8 MODE_POSITION = 0
+int8 MODE_JOINT_IMPEDANCE = 1
+int8 MODE_CART_IMPEDANCE = 2
+int8 exit_mode
+string exit_mode_name
+---
+bool success
+string message

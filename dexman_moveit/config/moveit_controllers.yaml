@@ -1,0 +1,77 @@
+# MoveIt uses this configuration for controller management
+
+moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControllerManager
+
+moveit_simple_controller_manager:
+  controller_names:
+    - diana7_left
+    - diana7_right
+    - paxini_left
+    - paxini_right
+
+  diana7_left:
+    type: FollowJointTrajectory
+    joints:
+      - left_joint1
+      - left_joint2
+      - left_joint3
+      - left_joint4
+      - left_joint5
+      - left_joint6
+      - left_joint7
+    action_ns: follow_joint_trajectory
+    default: true
+  diana7_right:
+    type: FollowJointTrajectory
+    joints:
+      - right_joint1
+      - right_joint2
+      - right_joint3
+      - right_joint4
+      - right_joint5
+      - right_joint6
+      - right_joint7
+    action_ns: follow_joint_trajectory
+    default: true
+  paxini_left:
+    type: FollowJointTrajectory
+    joints:
+      - left_index_joint1
+      - left_index_joint2
+      - left_index_joint3
+      - left_index_joint4
+      - left_middle_joint1
+      - left_middle_joint2
+      - left_middle_joint3
+      - left_middle_joint4
+      - left_ring_joint1
+      - left_ring_joint2
+      - left_ring_joint3
+      - left_ring_joint4
+      - left_thumb_joint1
+      - left_thumb_joint2
+      - left_thumb_joint3
+      - left_thumb_joint4
+    action_ns: follow_joint_trajectory
+    default: true
+  paxini_right:
+    type: FollowJointTrajectory
+    joints:
+      - right_index_joint1
+      - right_index_joint2
+      - right_index_joint3
+      - right_index_joint4
+      - right_middle_joint1
+      - right_middle_joint2
+      - right_middle_joint3
+      - right_middle_joint4
+      - right_ring_joint1
+      - right_ring_joint2
+      - right_ring_joint3
+      - right_ring_joint4
+      - right_thumb_joint1
+      - right_thumb_joint2
+      - right_thumb_joint3
+      - right_thumb_joint4
+    action_ns: follow_joint_trajectory
+    default: true

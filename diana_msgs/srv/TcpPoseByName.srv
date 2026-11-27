@@ -1,0 +1,7 @@
+# Add or replace a named TCP. pose is flange-relative [x, y, z, rx, ry, rz].
+# tool_name is UTF-8, 1..255 bytes. "Flange" cannot be modified.
+string tool_name
+float64[6] pose
+---
+bool success
+string message

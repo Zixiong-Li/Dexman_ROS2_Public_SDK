@@ -1,0 +1,7 @@
+# Joint limits are 7 values (rad/s). TCP/Cartesian limits are 6 values.
+# The C header comment marks the second array [7]; the V3.4 Python binding uses 6.
+float64[7] joint_safety_speed
+float64[6] tcp_safety_speed
+---
+bool success
+string message

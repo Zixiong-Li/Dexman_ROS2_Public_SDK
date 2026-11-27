@@ -1,0 +1,9 @@
+# Joint angles (rad) -> TCP pose [x,y,z,rx,ry,rz] (m + axis-angle).
+# If has_active_tcp is false, the robot default TCP is used.
+float64[] joints
+float64[6] active_tcp
+bool has_active_tcp
+---
+bool success
+string message
+float64[6] pose
