@@ -1,0 +1,55 @@
+# 一份配置对应一种物体。把下面的 null 换成现场确认的值。
+# 标签在 ROS 2 中用的名字。
+tag_frame: null
+
+# 相对于标签的两个手掌位置，写成 [x, y, z]，单位是米。
+above_offset_xyz: null  # 手在物体上方，也作为提起后的目标。
+grasp_offset_xyz: null  # 下降后，可以合拢手指的位置。
+
+# 手掌相对于标签的朝向，写成 [x, y, z, w]。
+palm_orientation_xyzw: null
+
+# 希望每次张开或合拢花多少秒。
+hand_duration_s: null
+
+# A 和 B 都从闭合开始记录，闭合后保持同样长的时间。
+hold_duration_s: null
+# SDK 左手的默认地址。若实验室配置不同，改成现场地址。
+tactile_topic: /dexh13_left/tactile
+# 选同一个接触物体的触觉模块，两组保持一致。序号从 0 到 10。
+tactile_sensor_index: null
+# B 组的停止阈值，单位牛顿。A 组只记录接触力。
+tactile_threshold_n: null
+# 超过这个时间没有新读数，B 组尝试停止闭合，本轮标为失败。
+tactile_timeout_s: 0.5
+
+# 关节名后填写现场试过的目标角度，单位是弧度。
+open_joints:
+  left_index_joint1: null
+  left_index_joint2: null
+  left_index_joint3: null
+  left_middle_joint1: null
+  left_middle_joint2: null
+  left_middle_joint3: null
+  left_ring_joint1: null
+  left_ring_joint2: null
+  left_ring_joint3: null
+  left_thumb_joint1: null
+  left_thumb_joint2: null
+  left_thumb_joint3: null
+  left_thumb_joint4: null
+
+close_joints:
+  left_index_joint1: null
+  left_index_joint2: null
+  left_index_joint3: null
+  left_middle_joint1: null
+  left_middle_joint2: null
+  left_middle_joint3: null
+  left_ring_joint1: null
+  left_ring_joint2: null
+  left_ring_joint3: null
+  left_thumb_joint1: null
+  left_thumb_joint2: null
+  left_thumb_joint3: null
+  left_thumb_joint4: null
